@@ -127,6 +127,10 @@ packages_remove:
   - timingila-cthulhu
   - timingila-rlyeh
   #End of LCM packages
+  - tr181-qos
+  - tr181-xpon
+  - tr181-captiveportal
+  - tr181-gnimanager
 
 diffconfig: |
   CONFIG_TARGET_ROOTFS_UBIFS=y
@@ -220,6 +224,7 @@ diffconfig: |
   CONFIG_PACKAGE_libdbus=m
   CONFIG_PACKAGE_dbus=m
   #CONFIG_PACKAGE_ATH_DEBUG=y
+  CONFIG_SAH_AMX_TR181_CELLULAR_ORDER=25
   CONFIG_PREINITOPT=y
   CONFIG_TARGET_PREINIT_DISABLE_FAILSAFE=y
   CONFIG_CCACHE=y
