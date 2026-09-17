@@ -60,9 +60,6 @@ packages:
   - kmod-gre
   - kmod-gre6
   - gre
-  - health-monitor
-  - libhealth_monitor
-  - health-monitor-demo
   - e2fsprogs
   - resize2fs
   - recovery-std
