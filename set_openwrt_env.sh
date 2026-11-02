@@ -234,7 +234,7 @@ function build_abl_user(){
 	cd /$TOPDIR/src/kernel-${LINUX_VERSION}/kernel_platform
 	echo "Compiling abl"
 	if [ "${bazel_based_target}" == "0" ]; then
-	export TARGET_BUILD_VARIANT=user && BUILD_CONFIG=msm-kernel/build.config.msm.${1} VARIANT=${2}_defconfig OUT_DIR=../out/msm-kernel-${1}-${2}_defconfig ./build/build_abl.sh
+	export TARGET_BUILD_VARIANT=user && BUILD_CONFIG=msm-kernel/build.config.msm.${2} VARIANT=${3}_defconfig OUT_DIR=../out/msm-kernel-${2}-${3}_defconfig ./build/build_abl.sh
 	elif  [ "${bazel_based_target}" == "1" ]; then
 	export TARGET_BUILD_VARIANT=user && ./tools/bazel run --lto=thin //msm-kernel:${2}_${3}-defconfig_abl_dist
 	fi
