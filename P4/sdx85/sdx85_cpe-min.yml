@@ -60,16 +60,74 @@ packages:
   - kmod-gre
   - kmod-gre6
   - gre
-  - health-monitor
-  - libhealth_monitor
-  - health-monitor-demo
   - e2fsprogs
   - resize2fs
   - recovery-std
   - updater-std
-  - crash-collect-hlos
-  - log-collector
   - fdt-utils
+
+packages_remove:
+  - tr181-periodicfileupload
+  - tr181-bulkdata
+  - oopsmonitor
+  - amx-faultmonitor
+  - reboot-service
+  - tr181-led
+  - tr181-button
+  - tr181-flashmonitor
+  - multisettings
+  - ssh-server
+  - security-tests
+  - kmod-sat_module
+  - dropbear
+  - avahi-nodbus-daemon 
+  #Start of LCM packages
+  - cthulhu
+  - cthulhu-dhcpc
+  - cthulhu-lxc
+  - cthulhu-capabilities
+  - cthulhu-networking
+  - cthulhu-plugin-usp
+  - lxc
+  - lxc-attach
+  - lxc-auto
+  - lxc-autostart
+  - lxc-cgroup
+  - lxc-checkconfig
+  - lxc-common
+  - lxc-config
+  - lxc-configs
+  - lxc-console
+  - lxc-copy
+  - lxc-create
+  - lxc-destroy
+  - lxc-device
+  - lxc-execute
+  - lxc-freeze
+  - lxc-hooks
+  - lxc-info
+  - lxc-ls
+  - lxc-monitor
+  - lxc-start
+  - lxc-stop
+  - lxc-templates
+  - lxc-top
+  - lxc-unfreeze
+  - lxc-unprivileged
+  - lxc-unshare
+  - lxc-user-nic
+  - lxc-usernsexec
+  - lxc-wait
+  - packet-interception
+  - rlyeh
+  - timingila
+  - timingila-cthulhu
+  - timingila-rlyeh
+  #End of LCM packages
+  - tr181-qos
+  - tr181-xpon
+  - tr181-captiveportal
+  - tr181-gnimanager
 
 diffconfig: |
   CONFIG_TARGET_ROOTFS_UBIFS=y
@@ -153,6 +211,9 @@ diffconfig: |
   CONFIG_PACKAGE_usb-composition-ab=m
   CONFIG_PACKAGE_librecovery-updater-msm=y
   CONFIG_PACKAGE_recovery-ab=m
+  CONFIG_PACKAGE_recovery=m
+  CONFIG_PACKAGE_applypatch=m
+  CONFIG_PACKAGE_updater=m
   CONFIG_PACKAGE_applypatch-ab=m
   CONFIG_PACKAGE_updater-ab=m
   CONFIG_PACKAGE_telux-swupdate-ab=n
@@ -163,6 +224,9 @@ diffconfig: |
   CONFIG_PACKAGE_libdbus=m
   CONFIG_PACKAGE_dbus=m
   #CONFIG_PACKAGE_ATH_DEBUG=y
+  CONFIG_SAH_AMX_TR181_CELLULAR_ORDER=25
   CONFIG_PREINITOPT=y
   CONFIG_TARGET_PREINIT_DISABLE_FAILSAFE=y
   CONFIG_CCACHE=y
+  #lcm
+  CONFIG_SAH_SERVICES_TIMINGILA_INIT_ADAPTERS=n
